@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+FILE="${1:-}"
+
+run_term() {
+  local term="$1"
+  shift
+  if command -v "$term" >/dev/null 2>&1; then
+    exec "$term" "$@"
+  fi
+  return 1
+}
+
+# Prefer your COLOSSUS terminal
+if command -v terminal >/dev/null 2>&1; then
+  if [[ -n "$FILE" ]]; then exec terminal -e ttyx "$FILE"; else exec terminal -e ttyx; fi
+fi
+
+# Common fallbacks
+if command -v x-terminal-emulator >/dev/null 2>&1; then
+  if [[ -n "$FILE" ]]; then exec x-terminal-emulator -e ttyx "$FILE"; else exec x-terminal-emulator -e ttyx; fi
+fi
+
+if command -v kittyx >/dev/null 2>&1; then
+  if [[ -n "$FILE" ]]; then exec kitty -e ttyx "$FILE"; else exec kitty -e ttyx; fi
+fi
+
+if command -v alacrittyx >/dev/null 2>&1; then
+  if [[ -n "$FILE" ]]; then exec alacritty -e ttyx "$FILE"; else exec alacritty -e ttyx; fi
+fi
+
+if command -v foot >/dev/null 2>&1; then
+  if [[ -n "$FILE" ]]; then exec foot ttyx "$FILE"; else exec foot ttyx; fi
+fi
+
+if command -v gnome-terminal >/dev/null 2>&1; then
+  if [[ -n "$FILE" ]]; then exec gnome-terminal -- ttyx "$FILE"; else exec gnome-terminal -- ttyx; fi
+fi
+
+if command -v konsole >/dev/null 2>&1; then
+  if [[ -n "$FILE" ]]; then exec konsole -e ttyx "$FILE"; else exec konsole -e ttyx; fi
+fi
+
+if command -v xfce4-terminal >/dev/null 2>&1; then
+  if [[ -n "$FILE" ]]; then exec xfce4-terminal -e "ttyx \"$FILE\""; else exec xfce4-terminal -e ttyx; fi
+fi
+
+echo "ttyx: No terminal emulator found. Install your 'terminal' app or run from shell: ttyx <file>" >&2
+exit 1

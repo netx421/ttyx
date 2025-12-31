@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=TTYX Editor
+Comment=Minimal terminal text editor
+Exec=/usr/local/bin/ttyx-launch %f
+Terminal=false
+Type=Application
+Categories=Utility;TextEditor;
+Icon=utilities-terminal
+MimeType=text/plain;
